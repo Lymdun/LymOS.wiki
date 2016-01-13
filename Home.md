@@ -2,7 +2,7 @@ Welcome to the LymOS wiki!
    
    
    
-I - Files  
+[I - Files](https://github.com/Lymdun/LymOS/wiki#i---files)  
 II - Basic Tools  
 III - Logs, variables and conditions  
 IV - Feature List  
@@ -35,3 +35,17 @@ This file replaces the words of the response of the program are those defined in
   
 These are characters such as "{" "~" "(*)" "[" or "|" is used very rarely anyway in a conversation. If you still need that your program uses, type to the left of the equals sign, eg "symbspejok" for "(*)".
 You can also use it to replace something else, eg "botmaster" in your nickname, "lieuhab" in the place where you live. So if you decide to change a parameter quickly, you only have to edit this file.
+  
+  
+# II - Basic Tools
+  
+
+### Equal Sign #
+= Separates action to detect the reaction to use.
+
+Example :
+I'm hungry = You only have to eat!  
+If the sentence of the user contains the characters before the equals sign, then the program returns the response  located after the equal sign.  
+  
+User: but uh I'm hungry serious!  
+LymOS: You just have to eat!  
