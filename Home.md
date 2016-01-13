@@ -30,3 +30,8 @@ Of course, one can happily save variables, add conditions, reuse phrases scraps 
 LymOS use more cores: AR.txt, insultee.txt (when insulted) and aidemod.txt (to help change it). One can imagine the brain changing chatterbot by language, age or gender of the interlocutor ...
 You can change your core with the "chgcerva".  
 
+### 4) Correctionbot.txt #
+This file replaces the words of the response of the program are those defined in exactly the same way as correction.txt. It is necessary to use certain characters reserved for the analysis of the sentence, functions, variables or conditions.  
+  
+These are characters such as "{" "~" "(*)" "[" or "|" is used very rarely anyway in a conversation. If you still need that your program uses, type to the left of the equals sign, eg "symbspejok" for "(*)".
+You can also use it to replace something else, eg "botmaster" in your nickname, "lieuhab" in the place where you live. So if you decide to change a parameter quickly, you only have to edit this file.
