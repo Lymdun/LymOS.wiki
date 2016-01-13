@@ -3,8 +3,8 @@ Welcome to the LymOS wiki!
    
    
 [I - Files](https://github.com/Lymdun/LymOS/wiki#i---files)  
-II - Basic Tools  
-III - Logs, variables and conditions  
+[II - Basic Tools](https://github.com/Lymdun/LymOS/wiki/Home/_edit#ii---basic-tools)  
+[III - Logs, variables and conditions](https://github.com/Lymdun/LymOS/wiki/Home/_edit#iii---logs-variables-and-conditions)  
 IV - Feature List  
   
   
@@ -41,11 +41,67 @@ You can also use it to replace something else, eg "botmaster" in your nickname, 
   
 
 ### Equal Sign #
-= Separates action to detect the reaction to use.
+**=** Separates action to detect the reaction to use.
 
 Example :
-I'm hungry = You only have to eat!  
+_I'm hungry = You only have to eat!_  
 If the sentence of the user contains the characters before the equals sign, then the program returns the response  located after the equal sign.  
   
-User: but uh I'm hungry serious!  
-LymOS: You just have to eat!  
+_User: but uh I'm hungry serious!_  
+_LymOS: You just have to eat!_  
+
+
+### Joker #
+**(*)** To substitute any piece of sentence.
+
+Example :  
+_I (*) hunger = Why don't you eat!_  
+If the sentence of the user contains a piece of what is before wildcard, then pieces of what's after the wildcard in that order, then the sentence is recognized.
+
+_User: but uh I (very) hungry me seriously!_  
+_LymOS: You just have to eat!_  
+
+Beware, it also works with:  
+_User: By the way, I forgot my dog. I think he's hungry lol_  
+_LymOS: You just have to eat!_  
+
+This is an excellent tool, but use with caution. It also consumes a lot of resources. It is possible to use several wildcards.
+
+
+### The vertical bar BEFORE the equal sign #
+**|** Impose a beginning or an end to the phrase.
+
+Example :
+_| me = Stop everything back to you!_  
+In the example above, that we put what I call a "side limit". To be recognized that the phrase requires that the user starts her sentence with "me."
+
+_User: me!_  
+_Bot: Stop everything back to you!_  
+
+Useful for detecting sentence starters (eg "| do not talk to me" prevents the detection of "I do not talk to me") or short words (| Clear |).
+
+
+### The vertical bar AFTER the equal sign #
+**|** Offers different answers. One will be used at random.
+
+Example :  
+_I (*) = hunger Why do not you eat! | As a robot, I do not have this problem. | Humans always complaining!_  
+Here, the program will respond to "I am hungry" or "Why do not you eat!" Or "As a robot, I do not have this problem." I recommend at least 3 different answers, but that is not always easy to find.
+
+
+### The tilde #
+
+**~** To search through a list of words.
+
+Example:  
+_~hello~=Hello!_  
+In this example, we look if the given sentence is a list of synonymous words of greeting (eg hello, hi, good evening etc.).  
+This word list is stored in the "gen" folder and the file name is shown between the tilde (here, for example "bonjour.txt"). It is possible to use boundary side in the gen files, but no wildcards.  
+
+Attention you can't combine tilde with wildcards or other tilde. Combine them with plain text or side limits is possible.  
+Example: _"|I like to say ~hello~ to people."_ is correct.  
+
+You can use "continue" and also variables to pass this limitation but note that the tilde are not there to replace the brain. This tool is used for the detection of several synonyms ad hoc basis. Use correction.txt to create synonyms permanently.
+  
+  
+# III - Logs, variables and conditions
