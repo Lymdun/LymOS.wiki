@@ -90,7 +90,6 @@ Here, the program will respond to "I am hungry" or "Why do not you eat!" Or "As 
 
 
 ### The tilde #
-
 **~** To search through a list of words.
 
 Example:  
@@ -105,3 +104,47 @@ You can use "continue" and also variables to pass this limitation but note that 
   
   
 # III - Logs, variables and conditions
+
+
+### Logs #
+When I started creating the program, I told myself I was going to save user's conversation history (what is called a log), and analyze it to find out what had been said by bot or not. If the sentence was already stored in the log, the program was not to use it.  
+Of course, the problem is that there is a infinity of synonyms. If the bot wants to ensure that "good evening" was not said, it must also check "hello".  
+
+The idea was then to create a parallel log, a special "log", which could look like this:  
+_User: Hi!_  
+_LymOS: [greetings] [ask if health is good]_  
+_User: Yes, and you name?_  
+_LymOS: [gives its name]_  
+_User: The name of shit!_  
+_LymOS: [Insults]_  
+_etc._  
+
+Thus, the AI would easily check that it has not ever used a greeting, for example. Hence the creation of "special logs".  
+
+
+#### Special Logs #
+
+A special log is a string surrounded by brackets that synthesizes a response to the program do not reuse a similar response. Special logs can be added either before or after the equal sign. Attention, it is possible to use several special logs at once after the equal sign, but only one forward (to fix, but nothing urgent personally I just put the post if I have several).  
+
+Example before:  
+_Goodnight [greetings] = Hi you! | Good evening visitor. | Yo man!_  
+
+Example after:  
+_Goodnight=Hi you! [greetings] | Good evening, visitor. [greetings] | Yo man! [rap greetings]_  
+
+
+#### Special temporary logs #
+
+A special temporary log is a string surrounded by brackets and preceded by "temp". They last only the time of a user action. They can be added either before or after the equal sign. Attention, it is possible to use more temporary logs at once after the equal sign, but only one forward (to fix, but nothing urgent personally I just put the post if I have several).  
+
+Example: _I'm hungry [greetings] = You ate long ago? [Temp: eaten long ago asked]_  
+
+The user will respond and then temporary log will fade. They are typically used to wait for a reply or add a clarification on what was said.  
+
+
+### Variables #
+
+**In terms of the variables, see the "modvar" function below.**
+
+
+### Conditions #
