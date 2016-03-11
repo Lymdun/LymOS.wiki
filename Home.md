@@ -148,3 +148,30 @@ The user will respond and then temporary log will fade. They are typically used 
 
 
 ### Conditions #
+
+The conditions are like logs, but with braces.  
+
+#### Test whether a log exists #
+
+Just put the log to test between braces instead of among hooks.  
+
+Example: _{greetings}hello = You've already said hello!_  
+
+It's the same for temporary logs, eg "{Temp: eaten long ago asked}". It is possible to combine the conditions and use them anywhere in the line. Be careful not to confuse conditions and logs! A log is in brackets, a condition between accolade.
+
+
+#### Test whether a log does not exist #
+
+Add "nulle" before the test log.  
+
+Example: _{nulle greetings}hello = You did not say hello to me!_  
+
+In practice, this rarely used. The brain is read from top to bottom. If the program does not stop on {greetings} is that the log does not exist, no need to put a nulle.
+
+
+#### Testing time #
+
+Example: _{heure 17-22}~hello~[greetings]= Hey, good evening ?[temp: good evening?] | Hi! You spend a good evening ?[temp: good evening?]_  
+
+If it is 17, 18, 19, 20 or 21 hours, the condition is right. Note that the example uses a condition, a special log, a generic response, a temporary log ...
+There are still no plans for the date.
