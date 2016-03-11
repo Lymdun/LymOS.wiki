@@ -5,7 +5,7 @@ Welcome to the LymOS wiki!
 [I - Files](https://github.com/Lymdun/LymOS/wiki#i---files)  
 [II - Basic Tools](https://github.com/Lymdun/LymOS/wiki#ii---basic-tools)  
 [III - Logs, variables and conditions](https://github.com/Lymdun/LymOS/wiki#iii---logs-variables-and-conditions)  
-IV - Feature List  (https://github.com/Lymdun/LymOS/wiki#iv---feature-list) 
+[IV - Feature List](https://github.com/Lymdun/LymOS/wiki#iv---feature-list) 
   
   
 # I - Files
