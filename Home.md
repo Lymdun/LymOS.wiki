@@ -5,7 +5,7 @@ Welcome to the LymOS wiki!
 [I - Files](https://github.com/Lymdun/LymOS/wiki#i---files)  
 [II - Basic Tools](https://github.com/Lymdun/LymOS/wiki#ii---basic-tools)  
 [III - Logs, variables and conditions](https://github.com/Lymdun/LymOS/wiki#iii---logs-variables-and-conditions)  
-IV - Feature List  
+IV - Feature List  (https://github.com/Lymdun/LymOS/wiki#iv---feature-list) 
   
   
 # I - Files
@@ -173,5 +173,56 @@ In practice, this rarely used. The brain is read from top to bottom. If the prog
 
 Example: _{heure 17-22}~hello~[greetings]= Hey, good evening ?[temp: good evening?] | Hi! You spend a good evening ?[temp: good evening?]_  
 
-If it is 17, 18, 19, 20 or 21 hours, the condition is right. Note that the example uses a condition, a special log, a generic response, a temporary log ...
+If it is 17, 18, 19, 20 or 21 hours, the condition is right. Note that the example uses a condition, a special log, a generic response, a temporary log...
 There are still no plans for the date.
+
+
+### Variables tests #
+
+Emphasize special logs to variables. The difference between the two is that variables can contain information given by the user (rare) and be changed. I use it in LymOS to store the current topic, the user's state of health or information such as name, where he lives, the last words used...
+Note that the variable "nom" is a special variable, instead use "user_name" or something like that instead.  
+
+
+
+#### Testing the existence of a variable #
+
+Example: _{var subject}=Thank you for talking <-var subject-> I'm sure it will help me improve._  
+
+If the variable "subject" exists, the answer "Thank you for speaking <-var subject-> I'm sure it will help me improve" will be used.
+
+
+#### Testing the non-existence of a variable #
+
+Example: _{nulle var subject}=We talked about nothing!_  
+
+
+If the variable "subject" does not exist, the response "We talked about nothing!" will be used.
+
+
+#### Test the value of a variable #
+
+I use ":>" to test a variable, it's not a very orthodox syntax, it was chosen because it is easier to test in the php code.
+
+Example: _{var subject:>video games} = I love video games, virtual worlds, all that!_  
+
+If the variable "subject" contains "video games", the returned response will be "I love video games, virtual worlds, all that!".
+
+
+#### Reuse a variable #
+
+To use a variable before or after the equal sign. View functions.
+
+Example: _<-var(dwellingplace)->=Yes, that's where you live! <-var(dwellingplace)->!_  
+
+In this example, if the user action is the content of dwellingplace, the program responds "Yes, that's where you live" and displays the contents of dwellingplace.  
+
+
+# IV - Feature list
+  
+  
+#### Noreut #
+
+Noreut - Prevents use of the phrase a second time response.
+
+Example: _<-noreut->_
+The sentence of complete response and unformatted (even with all functions) will never be used again.
