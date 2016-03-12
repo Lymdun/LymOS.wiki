@@ -226,3 +226,117 @@ Noreut - Prevents use of the phrase a second time response.
 
 Example: _<-noreut->_
 The sentence of complete response and unformatted (even with all functions) will never be used again.
+
+
+#### Continuer #
+
+Continuer - Once the analysis and found the answer, allows for further analysis.
+
+Example: _<-continuer->_
+Can be used to construct sentences with different pieces.
+
+
+#### Ignorer #
+
+Ignorer - Allows to jump the found sentence.
+
+Example: _<-ignorer->_
+Allows to lower the probability of a sentence to be used. It is possible to modify the special logs.
+
+
+#### (*) #
+
+(*) - Repeats the last joker.
+
+Example: _(*)_
+Repeats the joker of the sentence being analyzed.
+
+
+#### (*X) #
+
+(*X) - Répète le jocker numéro X.
+
+Example: _(*number)_
+It is possible to process up to 20 wildcards.
+
+
+#### Modvar #
+
+Modvar - Modifies a variable.
+
+Example: _<-modvar(Variable name, value)->_
+Modifies a variable. If it does not exist, it is created.
+
+
+#### Heure #
+
+Heure - Displays time.
+
+Example: _<-heure->_
+H :i
+
+
+#### Date #
+
+Date - Displays the date.
+
+Example: _<-date->_
+d/n/Y
+
+
+#### Url #
+
+Url - Create a link.
+
+Example: _<-url(Title of url,url->_
+
+
+#### Clicrep #
+
+Clicrep - Created a clickable link sending an answer.
+
+Example: _<-clip(Party to make clickable,response to send->_
+Simulates a user response with a javascript function.
+
+
+#### Rappel #
+
+Rappel - Alerts the user with a sound file after X minutes.
+
+Example: _<-rappel(Number of minutes,something to remember)->_
+Add a variable corresponding at the time of the reminder in the variable of session reminder.
+In every load of the page, verify if the hour corresponds, and activates alarme.wav where appropriate, while sending "rappel" to the autoresfresh brain. Experimental feature.
+
+Note: a single reminder by sentence. Use continue if you really need several reminders.
+
+
+#### ?Rappel #
+
+?Rappel - Verify if there is a rappel.
+
+Example: _<-?rappel->_
+Used for cases where the user requests "you have to remember something soon? ". Experimental feature.
+
+
+#### Var #
+
+Var - Displays the contents of a variable
+
+Example: _<-var(Variable name to be displayed)->_
+Running before and after the equal sign.
+
+
+#### Compter #
+
+Compter - Calculates the given formula.
+
+Example: _<-compter(Formula to count)->_
+This function changes the sentence of the user in " errcalc " if the calculation cannot be solved.
+
+
+#### Inc #
+
+Inc - Call an external script.
+
+Example: _<-inc(Script name[,parameter 1,parameter 2..])->_
+Can significantly extend the capabilities of LymOS without having to edit the main script. See example titrejournal.php function.
